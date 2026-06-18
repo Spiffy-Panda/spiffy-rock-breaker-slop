@@ -18,11 +18,13 @@ This is a widely-reused incremental pattern (compare *A Game About Feeding a Bla
 
 The **first milestone is deliberately bare**: prove the loop with the simplest possible pieces.
 
+The run is structured as **three screens** that cycle: **PLAY** (swat circles against a timer) → **RUN SUMMARY** (recap: round, nodes broken, resources earned, total) → **UPGRADE** (spend resources, then *Start Run* into the next PLAY). Upgrades happen only on the upgrade screen — there's no always-on panel during play.
+
 - **Play area:** a bounded rectangle.
 - **Nodes:** plain circles that spawn at random positions. **Static** — no physics-engine bodies; they just sit, take damage, and break.
 - **Paddle:** an abstract square that damages anything in its area. **The player only moves it** (it follows the cursor); it **auto-smashes on a cooldown** rather than on a click. Rendered as a `DrawRect` *outline* square plus a second filled square that grows from 0 → full size as the smash cooldown charges; at full it fires (AoE damage) and resets to 0. No physics-engine bat.
-- **Breaking:** a broken node dissolves into **particles that animate their way to the scoreboard** — the "collect" beat is the bits flying into your resource counter. No physics simulation; pure tweened animation.
-- **Round:** a time limit; break as much as you can before it runs out.
+- **Breaking:** a broken node **banks its resources instantly** and pops a floating `+N` number at the break point (combat text). Resources do *not* ripple/fly to the counter — the pop-up is the feedback. No physics simulation; pure tweened animation.
+- **Round:** a time limit. A node takes **4 hits** to break, and a fresh run starts with **time for 5 hits** (5 × the base smash cooldown). The Round Time upgrade extends the hit budget. So early runs are punishingly short — that pressure is the engine that makes the upgrades matter.
 
 First-pass upgrades — the six knobs that make the loop a game:
 
@@ -55,3 +57,6 @@ Once the bare loop is fun to poke at, the paddle behavior and the upgrade tree a
 | No physics-engine simulation anywhere | 2026-06-17 | Nodes are static; breaking is tweened particles flying to the scoreboard. Cheaper, more controllable juice than rigid bodies. | — |
 | Paddle is rendered abstractly: DrawRect outline + a fill square growing 0→full on cooldown | 2026-06-17 | The paddle *is* its own cooldown gauge; no separate UI needed, reads at a glance. | — |
 | Web build target via Godot HTML5 export, served locally for preview | 2026-06-17 | User wants the launch/preview to open the game embedded in a website. | — |
+| Run is three screens: PLAY → RUN SUMMARY → UPGRADE (cycle) | 2026-06-17 | Cleaner incremental rhythm than an always-on panel; the summary gives each run a payoff beat. | always-on upgrade panel during play |
+| Node = 4 hits; fresh run = time for 5 hits (5 × base cooldown); Round Time upgrade adds hits | 2026-06-17 | Start runs punishingly short so upgrades have obvious value from move one. | open-ended round length |
+| Resources bank instantly on break + floating `+N` pop-up (no fly-to-score) | 2026-06-17 | Snappier feedback; the pop-up reads better than a travelling bit. | the `score_bit.gd` fly-to-scoreboard animation |

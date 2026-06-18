@@ -16,7 +16,7 @@ The `CodeDocs/` tree mirrors `src/`. Each source file gets an overview in `CodeD
 | Source file | Overview | Status |
 |-------------|----------|--------|
 | `src/Main.tscn` | (minimal root; scene built in code) | working |
-| `src/scripts/main.gd` | [main.md](CodeDocs/sources/scripts/main.md) | working |
+| `src/scripts/main.gd` | [main.md](CodeDocs/sources/scripts/main.md) | working (3-screen loop) |
 | `src/scripts/paddle.gd` | [paddle.md](CodeDocs/sources/scripts/paddle.md) | working |
 | `src/scripts/resource_node.gd` | [resource_node.md](CodeDocs/sources/scripts/resource_node.md) | working |
-| `src/scripts/score_bit.gd` | [score_bit.md](CodeDocs/sources/scripts/score_bit.md) | working |
+| `src/scripts/popup_number.gd` | [popup_number.md](CodeDocs/sources/scripts/popup_number.md) | working |

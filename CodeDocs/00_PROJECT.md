@@ -14,12 +14,12 @@ Implements the incremental breaker loop described in [`../PROJECT-PITCH.md`](../
 
 The scene is built entirely in code from a minimal `src/Main.tscn` root (just `main.gd` on a `Node2D`):
 
-- [`scripts/main.gd`](sources/scripts/main.md) — controller: play area, spawner, round timer, economy, upgrade UI; wires the paddle and score bits.
+- [`scripts/main.gd`](sources/scripts/main.md) — controller + **three-screen state machine** (PLAY → SUMMARY → UPGRADE): play area, spawner, run timer, economy, all three screens' UI; wires the paddle and pop-ups.
 - [`scripts/paddle.gd`](sources/scripts/paddle.md) — `Paddle`: follows cursor, auto-fires on cooldown, drawn as outline + cooldown-fill square.
-- [`scripts/resource_node.gd`](sources/scripts/resource_node.md) — `ResourceNode`: static breakable circle with HP + drop value.
-- [`scripts/score_bit.gd`](sources/scripts/score_bit.md) — `ScoreBit`: tweened bit that flies a broken node's value to the scoreboard.
+- [`scripts/resource_node.gd`](sources/scripts/resource_node.md) — `ResourceNode`: static breakable circle with HP (4 hits) + drop value.
+- [`scripts/popup_number.gd`](sources/scripts/popup_number.md) — `PopupNumber`: floating `+N` combat text on break.
 
-Renderer is **GL Compatibility** (`project.godot`) for the widest web-export compatibility. No physics engine anywhere — AABB checks for the smash, tweens for the collect animation.
+Renderer is **GL Compatibility** (`project.godot`) for the widest web-export compatibility. No physics engine anywhere — AABB checks for the smash, tweens for the pop-up. Resources bank **instantly** on break (no fly-to-score animation).
 
 ## Web build
 

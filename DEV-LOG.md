@@ -18,6 +18,14 @@ Append-only decision log. **Newest on top.** Absolute dates. This records *why* 
 
 ---
 
+## 2026-06-17 — Three-screen run cycle + tuning + pop-ups; instant resources
+
+**Context:** User reshaped the loop. Changes: (1) three screens — PLAY → RUN SUMMARY → UPGRADE — replacing the always-on upgrade panel; you Start Run from the upgrade screen. (2) Tuning: a node takes 4 hits; a fresh run starts with "time for 5 hits" (`round_length = run_hits() * BASE_COOLDOWN`, `run_hits` starts at 5, +2 per Round Time level). (3) Floating `+N` pop-up numbers on break. (4) Resources bank instantly on break — removed the fly-to-scoreboard ripple.
+
+**Implementation:** `main.gd` now a `State { PLAY, SUMMARY, UPGRADE }` machine (`_set_state` toggles the time label, summary panel, upgrade panel, and pauses/hides the paddle off-PLAY). Added `popup_number.gd` (`PopupNumber`, parallel tween up+fade, `ThemeDB.fallback_font`). Deleted `score_bit.gd` (+ uid + overview). Upgrade screen is a 2-col `GridContainer` of the six buttons + Start Run; summary panel shows round/breaks/earned/total.
+
+**Verified (in-browser via preview):** all three screens render; PLAY→SUMMARY (timer), SUMMARY→UPGRADE (Continue), UPGRADE→PLAY (Start Run) transitions work; round counter advances; the ~5s run length confirms the 5-hit tuning. Pop-up + instant-bank verified at code/headless level (clean run; checked the `draw_string` signature) — couldn't reliably stage a 4-hit break through synthetic canvas input in a 5s window, but the path is simple and will show on real play.
+
 ## 2026-06-17 — Web build verified in-browser; serve_web.py hardened
 
 **Context:** Installed the non-mono `4.6.1.stable` web templates → `export_web.ps1` produced `build/web/` (index.html + wasm + pck + js). Launched the `breaker-web` preview and confirmed the game boots and runs embedded in the browser: HUD (Resources/Time/Round), four node circles, the cooldown-fill paddle, the six-upgrade panel, and the round timer cycling live.

@@ -2,7 +2,7 @@
 
 **Source:** [`src/scripts/resource_node.gd`](../../../src/scripts/resource_node.gd) · `class_name ResourceNode` (extends `Node2D`). Instanced in code by `main.gd`. **Status:** working.
 
-A breakable resource node. Static — no physics. It sits, takes damage from the paddle's smash, and breaks at 0 HP. Drawn as a circle that reddens and shrinks as it loses HP.
+A breakable resource node. Static — no physics. It sits, takes damage from the paddle's smash, and breaks at 0 HP. Drawn as a circle that reddens and shrinks as it loses HP. Base HP is set by `main.gd`'s `node_hp()` = `NODE_HITS` (4 base-damage hits to break).
 
 ## Fields
 
