@@ -19,7 +19,7 @@ A bounded play area where circles spawn, an abstract auto-firing paddle (follows
 - [x] Web export preset (`export_presets.cfg`, thread support OFF so a plain static server works).
 - [x] Static server util `utils/python/serve_web.py` (COOP/COEP headers, repo-root anchored).
 - [x] `.claude/launch.json` config `breaker-web` so the preview serves the export.
-- [ ] Produce `build/web/` — **blocked:** needs a non-mono Godot 4.6.1 build (mono editor can't Web-export) + standard web export templates.
+- [x] Produce `build/web/` — done via `export_web.ps1` with the non-mono `Godot_std` build + `4.6.1.stable` templates; verified booting and running in-browser through the `breaker-web` preview.
 
 ## Notes
 
