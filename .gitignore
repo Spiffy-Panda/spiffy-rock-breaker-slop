@@ -1,0 +1,19 @@
+# Machine-specific & identity rules — never commit (Rule 7)
+CLAUDE.local.md
+
+# Throwaway exploration — gitignored by design (Rule 1)
+scrap_scripts/
+
+# Godot 4 editor cache
+.godot/
+
+# Godot exports / build artifacts
+export.cfg
+export_presets.cfg
+build/
+build-public/
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
