@@ -18,6 +18,14 @@ Append-only decision log. **Newest on top.** Absolute dates. This records *why* 
 
 ---
 
+## 2026-06-17 — Web build verified in-browser; serve_web.py hardened
+
+**Context:** Installed the non-mono `4.6.1.stable` web templates → `export_web.ps1` produced `build/web/` (index.html + wasm + pck + js). Launched the `breaker-web` preview and confirmed the game boots and runs embedded in the browser: HUD (Resources/Time/Round), four node circles, the cooldown-fill paddle, the six-upgrade panel, and the round timer cycling live.
+
+**Bug hit + fix:** the preview-launched server would bind but then hang (curl `http=000`, wasm fetch timing out), while the same script run manually with stderr redirected to a file worked fine. Cause: the original single-threaded `HTTPServer` logged every request to stderr; the preview harness captures stderr through a pipe it doesn't fully drain, so the pipe buffer filled and the server blocked on `write` — classic pipe-fill deadlock. Rewrote `serve_web.py` to `ThreadingHTTPServer` with HTTP/1.1 keep-alive and **per-request logging off by default** (`SERVE_WEB_VERBOSE=1` to re-enable). Also had to kill orphaned server processes from earlier preview starts (`preview_stop` left a python child holding the port).
+
+**Notes:** `build/` is gitignored, so the web artifact itself isn't tracked — rebuild with `export_web.ps1`. Preview gotcha: `py` spawns the interpreter with a ~1s bind delay, so probe readiness before asserting the server is down.
+
 ## 2026-06-17 — Non-mono build confirmed; export_web.ps1 ASCII fix
 
 **Context:** Found a standard (non-mono) `Godot_std_console.exe` (`4.6.1.stable`) already installed next to the mono build. Set `$env:GODOT_STD` (User scope) to it and recorded both binaries in `CLAUDE.local.md`.
