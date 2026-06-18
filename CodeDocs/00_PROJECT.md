@@ -10,17 +10,20 @@ Implements the incremental breaker loop described in [`../PROJECT-PITCH.md`](../
 
 - **Godot** (2D). The Godot project (`project.godot`, scenes, scripts) will live under `src/`.
 
-## Structure (planned)
+## Structure (bare-loop milestone, built)
 
-No code exists yet. As the bare-loop milestone is built, expect roughly:
+The scene is built entirely in code from a minimal `src/Main.tscn` root (just `main.gd` on a `Node2D`):
 
-- A main scene wiring the play area, paddle, node spawner, resource/economy state, and upgrade UI.
-- A paddle node (area-of-effect damage zone).
-- A node/breakable (circle with hit points and a drop value).
-- A spawner controlling count and placement.
-- An economy/upgrade layer holding resources and the five upgrade knobs (paddle damage, paddle size, circle count, circle value, round time).
+- [`scripts/main.gd`](sources/scripts/main.md) — controller: play area, spawner, round timer, economy, upgrade UI; wires the paddle and score bits.
+- [`scripts/paddle.gd`](sources/scripts/paddle.md) — `Paddle`: follows cursor, auto-fires on cooldown, drawn as outline + cooldown-fill square.
+- [`scripts/resource_node.gd`](sources/scripts/resource_node.md) — `ResourceNode`: static breakable circle with HP + drop value.
+- [`scripts/score_bit.gd`](sources/scripts/score_bit.md) — `ScoreBit`: tweened bit that flies a broken node's value to the scoreboard.
 
-Each of these gets a `CodeDocs/sources/<path>.md` overview when it lands, plus a row in `CODE-DESIGN.md`.
+Renderer is **GL Compatibility** (`project.godot`) for the widest web-export compatibility. No physics engine anywhere — AABB checks for the smash, tweens for the collect animation.
+
+## Web build
+
+`src/export_presets.cfg` defines a `Web` preset (thread support off → servable by a plain static server). `utils/python/serve_web.py` serves `build/web/` with cross-origin-isolation headers; `.claude/launch.json` config `breaker-web` runs it for the preview. **Caveat:** Web export requires a *non-mono* Godot editor build — the installed `4.6.1.stable.mono` cannot export to Web (see `DEV-LOG.md`).
 
 ## I/O
 

@@ -8,4 +8,4 @@ A script earns a place here once it's depended on by something other than a huma
 
 | Script | Language | What it does | Depended on by |
 |--------|----------|--------------|----------------|
-| _(none yet)_ | | | |
+| [`python/serve_web.py`](python/serve_web.py) | Python 3 | Serves `build/web/` (the Godot HTML5 export) over HTTP with cross-origin-isolation headers; repo-root anchored. | `.claude/launch.json` config `breaker-web` (the preview launcher) |

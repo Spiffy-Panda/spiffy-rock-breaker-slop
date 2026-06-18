@@ -1,0 +1,22 @@
+; Engine configuration file.
+; Generated for BreakerClone — see ../PROJECT-PITCH.md and ../plans/PLAN-bare-loop.md
+
+config_version=5
+
+[application]
+
+config/name="BreakerClone"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

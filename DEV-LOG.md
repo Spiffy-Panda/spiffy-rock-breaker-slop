@@ -18,6 +18,18 @@ Append-only decision log. **Newest on top.** Absolute dates. This records *why* 
 
 ---
 
+## 2026-06-17 — Bare-loop game + web launch harness; mono build blocks web export
+
+**Context:** Built the first playable (bare loop) and wired the preview to serve an embedded web build. Design grew three knobs from the user: paddle auto-fires on a cooldown (player only moves it), rate of fire is a sixth upgrade, and there's no physics-engine simulation — static nodes, tweened "score bits" flying to the counter. Paddle is rendered abstractly (DrawRect outline + a fill square growing 0→full as the cooldown charges).
+
+**What landed:** `src/` Godot project (GL Compatibility renderer), scene built in code from a minimal `Main.tscn` root (`main.gd` + `paddle.gd`, `resource_node.gd`, `score_bit.gd`). Headless run (`--quit-after 30`) is clean — no parse/runtime errors. Plus the web harness: `src/export_presets.cfg` (Web, thread support off), `utils/python/serve_web.py` (COOP/COEP static server, repo-root anchored), and `.claude/launch.json` config `breaker-web`.
+
+**Blocker found:** the installed Godot is `4.6.1.stable.mono` (.NET build). Godot 4 **refuses Web export from a mono editor build**, even for a GDScript-only project ("use a non-C# editor build to export"). So `build/web/` could not be produced. Resolution requires a standard (non-mono) Godot 4.6.1 + standard web export templates. Paused for the user's decision on downloading that build before committing the produced web artifact.
+
+**Why GDScript (not C#):** chosen up front to keep web export simple; that decision is what makes switching to a standard editor build a clean, no-code-change fix.
+
+**Notes / surprises:** No export templates were installed either (`%APPDATA%\Godot\export_templates` empty) — both the build flavor and the templates need resolving. `build/` is gitignored, so no web artifact is tracked regardless.
+
 ## 2026-06-17 — Bootstrap scaffold
 
 **Context:** New empty repo for BreakerClone, an incremental breaker game in Godot. Initialized per the repo-initialization proto skill (v0.2).

@@ -4,7 +4,7 @@ Top-level index of `plans/PLAN-<slug>.md` files. One line per entry. This is an 
 
 ## Active
 
-_(none yet)_
+- [bare-loop](plans/PLAN-bare-loop.md) — first playable: swat-break-collect-upgrade loop + embedded web build for the preview.
 
 ## Completed
 

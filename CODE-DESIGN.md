@@ -13,8 +13,10 @@ The `CodeDocs/` tree mirrors `src/`. Each source file gets an overview in `CodeD
 
 ## Source overview index
 
-_(none yet — no code written. Add a row per `src/` file as it lands.)_
-
 | Source file | Overview | Status |
 |-------------|----------|--------|
-| _(none)_ | | |
+| `src/Main.tscn` | (minimal root; scene built in code) | working |
+| `src/scripts/main.gd` | [main.md](CodeDocs/sources/scripts/main.md) | working |
+| `src/scripts/paddle.gd` | [paddle.md](CodeDocs/sources/scripts/paddle.md) | working |
+| `src/scripts/resource_node.gd` | [resource_node.md](CodeDocs/sources/scripts/resource_node.md) | working |
+| `src/scripts/score_bit.gd` | [score_bit.md](CodeDocs/sources/scripts/score_bit.md) | working |
