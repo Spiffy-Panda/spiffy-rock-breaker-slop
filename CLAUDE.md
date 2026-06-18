@@ -69,6 +69,14 @@ Anything copied into a published bundle (a `build-public/` folder, a Pages deplo
 
 Identity rules that gate public output go in the **gitignored** `CLAUDE.local.md`, not this committed file. See that file for the active rules on this machine.
 
+### Rule 8 — Build number discipline
+
+There is a single on-screen build number: `BUILD_NUMBER` in [`src/scripts/main.gd`](src/scripts/main.gd), rendered bottom-right on every screen.
+
+- **Bump it by 1 on every change** that alters the game (code, tuning, assets) — before you finish the change, not after.
+- **Report the new build number in chat** when you hand the change back ("Build N — <one-line of what changed>").
+- It's the canonical "what am I looking at" marker, so a fresh export should always show the latest number. Re-export (`utils/powershell/export_web.ps1`) when you want the web build to reflect it.
+
 ---
 
 ## Where to look first

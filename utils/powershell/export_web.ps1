@@ -46,6 +46,14 @@ Write-Host "Exporting Web preset from $Src -> $Out using $Godot"
 & $Godot --headless --path $Src --export-release "Web"
 $code = $LASTEXITCODE
 
+# Copy static extras (balance projection page, etc.) into the served build so
+# they survive a re-export. Source of truth is web_extras/ (tracked in git).
+$Extras = Join-Path $RepoRoot "web_extras"
+if (Test-Path $Extras) {
+    Copy-Item -Path (Join-Path $Extras "*") -Destination $Out -Recurse -Force
+    Write-Host "Copied web_extras/ -> $Out"
+}
+
 Write-Host "--- build/web contents ---"
 Get-ChildItem $Out -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table
 

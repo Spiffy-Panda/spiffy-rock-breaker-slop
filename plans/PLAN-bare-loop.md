@@ -13,8 +13,8 @@ A bounded play area where circles spawn, an abstract auto-firing paddle (follows
 - [x] Resource node (`resource_node.gd`): static, has HP + value, drawn as a circle, breaks at 0 HP.
 - [x] Paddle (`paddle.gd`): follows cursor clamped to play area; DrawRect outline + fill square growing 0→full over the smash cooldown; auto-smash (AoE damage) at full, then reset.
 - [x] Break → "score bit" particle (`score_bit.gd`) that tweens to the resource counter and adds value on arrival.
-- [x] Round timer: counts down `round_length`; on zero, clear + respawn the field; resources persist.
-- [x] Economy + 6 upgrades (damage, size, rate of fire, circle count, circle value, round time) with escalating costs, purchasable from a side panel.
+- [x] Round timer: counts down `round_length`; on zero, clear the field; resources persist. (Field is fixed per run — circles do **not** respawn mid-run; `max_circles()` is the per-run earnings cap.)
+- [x] Economy + 6 upgrades (damage, size, rate of fire, circle count, circle value, round time) with escalating costs and per-upgrade level caps, bought from the dedicated `UpgradeScreen` scene (node-graph squares + hover tooltips), not an overlay panel.
 - [x] HUD: resources, round timer, round number.
 - [x] Web export preset (`export_presets.cfg`, thread support OFF so a plain static server works).
 - [x] Static server util `utils/python/serve_web.py` (COOP/COEP headers, repo-root anchored).
