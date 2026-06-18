@@ -18,6 +18,14 @@ Append-only decision log. **Newest on top.** Absolute dates. This records *why* 
 
 ---
 
+## 2026-06-17 — Non-mono build confirmed; export_web.ps1 ASCII fix
+
+**Context:** Found a standard (non-mono) `Godot_std_console.exe` (`4.6.1.stable`) already installed next to the mono build. Set `$env:GODOT_STD` (User scope) to it and recorded both binaries in `CLAUDE.local.md`.
+
+**Confirmed:** running the Web export with the non-mono build clears the C#/.NET error — the preset is accepted. The only remaining blocker is templates: Godot asks for `%APPDATA%\Godot\export_templates\4.6.1.stable\web_nothreads_{debug,release}.zip` (the no-threads variants, since the preset has thread support off). User is installing the non-mono `4.6.1-stable` templates.
+
+**Fixed:** `export_web.ps1` failed to parse under Windows PowerShell 5.1 — the file is UTF-8 (no BOM), read as ANSI, and an em-dash (`—`) decoded to a byte PS treats as a smart-quote delimiter, breaking quote matching. Replaced with ASCII; keep these scripts pure-ASCII for 5.1. Also switched the doc examples from `pwsh` (absent here) to `powershell`.
+
 ## 2026-06-17 — Bare-loop game + web launch harness; mono build blocks web export
 
 **Context:** Built the first playable (bare loop) and wired the preview to serve an embedded web build. Design grew three knobs from the user: paddle auto-fires on a cooldown (player only moves it), rate of fire is a sixth upgrade, and there's no physics-engine simulation — static nodes, tweened "score bits" flying to the counter. Paddle is rendered abstractly (DrawRect outline + a fill square growing 0→full as the cooldown charges).

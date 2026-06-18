@@ -18,7 +18,10 @@
     for stdout). Defaults to the GODOT_STD env var if set.
 
 .EXAMPLE
-    pwsh utils/powershell/export_web.ps1 -Godot "C:\path\to\Godot_v4.6.1-stable_win64_console.exe"
+    # GODOT_STD is set, so no -Godot needed:
+    powershell -ExecutionPolicy Bypass -File utils/powershell/export_web.ps1
+.EXAMPLE
+    powershell -File utils/powershell/export_web.ps1 -Godot "C:\path\to\Godot_v4.6.1-stable_win64_console.exe"
 #>
 param(
     [string]$Godot = $env:GODOT_STD
@@ -47,7 +50,7 @@ Write-Host "--- build/web contents ---"
 Get-ChildItem $Out -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table
 
 if ($code -ne 0) {
-    Write-Error "Export failed (exit $code). If the error mentions C#/.NET, you are using a mono build — use a non-mono one."
+    Write-Error "Export failed (exit $code). If the error mentions C#/.NET, you are using a mono build - use a non-mono one."
     exit $code
 }
 Write-Host "Done. Serve with: py utils/python/serve_web.py 8060   (or the 'breaker-web' preview)"
